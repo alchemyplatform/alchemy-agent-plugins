@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "alchemy": {
+      "serverUrl": "https://mcp.alchemy.com/mcp",
+      "headers": {
+        "x-alchemy-source": "antigravity-plugin"
+      }
+    }
+  }
+}

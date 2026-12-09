@@ -64,6 +64,22 @@ The [Gemini CLI extension gallery](https://geminicli.com/extensions/browse/)
 crawls public repositories that have the `gemini-cli-extension` topic once a day.
 The topics of this repository are set in Terraform (`OMGWINNING/terraform-github`).
 
+## Antigravity
+
+`plugins/alchemy-antigravity` is an MCP-only plugin for Antigravity, which
+replaced Gemini CLI for free and consumer users. It points at the same hosted
+server and does not bundle skills or commands.
+
+```bash
+agy plugin install https://github.com/alchemyplatform/alchemy-agent-plugins/tree/main/plugins/alchemy-antigravity
+```
+
+Then open `/plugin`, expand `alchemy` under Installed, and choose Sign in.
+
+The Antigravity Marketplace is curated. Check the plugin with
+`agy plugin validate --strict plugins/alchemy-antigravity` (0 errors, 0 warnings),
+then submit it through the Antigravity Marketplace partner intake form.
+
 ## Repository layout
 
 ```
@@ -77,6 +93,7 @@ plugins/alchemy/                    # Claude Code plugin
   commands/                         # slash commands
   skills/                           # vendored, Claude-specific Alchemy skills (generated)
 plugins/alchemy-cursor/             # Cursor plugin (MCP only)
+plugins/alchemy-antigravity/        # Antigravity plugin (MCP only)
 scripts/sync-skills.sh              # regenerate skills/ from the pinned alchemyplatform/skills commit
 scripts/claude_overrides.py         # Claude-specific rewrite, scan and reference check
 scripts/skills-source.lock          # pinned alchemyplatform/skills commit SHA
