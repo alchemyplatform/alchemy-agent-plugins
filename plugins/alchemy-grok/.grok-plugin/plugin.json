@@ -1,0 +1,13 @@
+{
+  "name": "alchemy",
+  "version": "0.1.0",
+  "description": "Query blockchain data across 100+ chains with Alchemy's hosted MCP server: token balances and prices, NFTs, transfer history, transaction simulation, EVM traces, and Solana RPC and digital assets. Sign in with your Alchemy account to also manage your apps, webhooks and usage. No tool signs or sends transactions.",
+  "author": {
+    "name": "Alchemy",
+    "url": "https://www.alchemy.com"
+  },
+  "homepage": "https://www.alchemy.com/docs/alchemy-mcp-server",
+  "repository": "https://github.com/alchemyplatform/alchemy-agent-plugins",
+  "license": "MIT",
+  "keywords": ["alchemy", "alchemy mcp", "alchemy api", "alchemy rpc"]
+}

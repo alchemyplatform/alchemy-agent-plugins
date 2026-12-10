@@ -5,7 +5,7 @@ A [Claude Code](https://code.claude.com/) plugin that connects Claude to
 manage your Alchemy apps directly from your agent, backed by the hosted
 [Alchemy MCP server](https://mcp.alchemy.com/mcp).
 
-This repository is a **plugin marketplace**. It contains the Claude Code plugin `alchemy`, a Cursor plugin at `plugins/alchemy-cursor`, and a Gemini CLI extension (`gemini-extension.json` at the root).
+This repository is a **plugin marketplace**. It contains the Claude Code plugin `alchemy`, a Cursor plugin at `plugins/alchemy-cursor`, an Antigravity plugin at `plugins/alchemy-antigravity`, a Grok Build plugin at `plugins/alchemy-grok`, and a Gemini CLI extension (`gemini-extension.json` at the root).
 
 ## Install
 
@@ -80,6 +80,16 @@ The Antigravity Marketplace is curated. Check the plugin with
 `agy plugin validate --strict plugins/alchemy-antigravity` (0 errors, 0 warnings),
 then submit it through the Antigravity Marketplace partner intake form.
 
+## Grok Build
+
+`plugins/alchemy-grok` is an MCP-only plugin for Grok Build. It points at the
+same hosted server and does not bundle skills or commands.
+
+The [xAI plugin marketplace](https://github.com/xai-org/plugin-marketplace) lists
+it with a remote source: an entry in its `.grok-plugin/marketplace.json` with
+this repository's URL, a pinned commit SHA and `"path": "plugins/alchemy-grok"`.
+To ship a change to the plugin, open a PR there that bumps the `sha`.
+
 ## Repository layout
 
 ```
@@ -94,6 +104,7 @@ plugins/alchemy/                    # Claude Code plugin
   skills/                           # vendored, Claude-specific Alchemy skills (generated)
 plugins/alchemy-cursor/             # Cursor plugin (MCP only)
 plugins/alchemy-antigravity/        # Antigravity plugin (MCP only)
+plugins/alchemy-grok/               # Grok Build plugin (MCP only)
 scripts/sync-skills.sh              # regenerate skills/ from the pinned alchemyplatform/skills commit
 scripts/claude_overrides.py         # Claude-specific rewrite, scan and reference check
 scripts/skills-source.lock          # pinned alchemyplatform/skills commit SHA
