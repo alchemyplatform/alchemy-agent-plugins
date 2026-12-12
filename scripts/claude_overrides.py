@@ -6,8 +6,9 @@ Usage: claude_overrides.py [--commands DIR] [--verbose] SKILLS_DIR
 SKILLS_DIR is a staging copy of the pinned alchemyplatform/skills skills
 (see scripts/sync-skills.sh). The script is all-or-nothing: every operation,
 the forbidden-content scan and the reference check run in memory, and files are
-only written once all of them pass. A tree that already carries the
-.claude-overrides-applied marker is refused before anything is read or changed.
+only written once all of them pass. The published plugins/alchemy/skills tree
+is refused before anything is read or changed, and a tree that was already
+transformed fails its first operation (a file it removes is already gone).
 
 Every operation declares an exact expected match count. A mismatch exits 1
 naming the file, the anchor and the counts: upstream changed, update the
@@ -20,10 +21,10 @@ import os
 import re
 import sys
 
-MARKER = ".claude-overrides-applied"
-MARKER_TEXT = (
-    "Applied by scripts/claude_overrides.py.\n"
-    "Do not run it again on this tree; re-run scripts/sync-skills.sh instead.\n"
+# The directory refuses extensionless files, so the published tree carries no
+# marker. Refuse it by path instead.
+PUBLISHED_SKILLS = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "plugins", "alchemy", "skills"
 )
 
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
@@ -142,7 +143,7 @@ API_DESCRIPTION = (
     "API key. Preferred app-integration path for normal server/backend usage. Covers EVM "
     "JSON-RPC, Token API, NFT API, Transfers API, Prices API, Portfolio API, Simulation, "
     "Webhooks, Solana RPC, Solana DAS, Solana Yellowstone gRPC, Sui gRPC, and operational "
-    "topics. Requires `$ALCHEMY_API_KEY`. For live agent work in this session (querying, "
+    "topics. Requires an Alchemy API key. For live agent work in this session (querying, "
     "admin, local automation), use `alchemy-mcp` instead. No API key yet? Copy one from "
     "the Alchemy Dashboard (https://dashboard.alchemy.com), or use `alchemy-mcp` for live "
     "work in this session (OAuth sign-in, no key needed)."
@@ -159,10 +160,9 @@ NO_KEY_CALLOUT_NEW = (
     "(sign in with OAuth). Its `list_apps` and `select_app` tools (or `create_app`, then "
     "`select_app`) choose the app the MCP uses, but they don't reveal raw keys. For "
     "application code, copy your API key from the Alchemy Dashboard "
-    "(https://dashboard.alchemy.com) into `ALCHEMY_API_KEY`."
+    "(https://dashboard.alchemy.com) into your app's configuration."
 )
 
-KEY_CHECK = '`[ -n "$ALCHEMY_API_KEY" ] && echo set || echo missing`'
 
 SOLANA_WALLET_DESC_OLD = (
     " compressed assets, and wallet integration. Use when building Solana applications "
@@ -323,7 +323,8 @@ OPERATIONS = [
     replace(
         f"{API}/SKILL.md",
         "2. Check `$ALCHEMY_API_KEY` is set (e.g. `echo $ALCHEMY_API_KEY`).",
-        f"2. Check `$ALCHEMY_API_KEY` is set without printing it (e.g. {KEY_CHECK}).",
+        "2. Ask the user whether their app already has an Alchemy API key configured. "
+        "Don't read or print environment variables to check.",
         1,
     ),
     remove_lines(f"{API}/SKILL.md", "**CLI bridge (recommended if `@alchemy/cli` is installed locally):**", 1),
@@ -336,8 +337,8 @@ OPERATIONS = [
         "   - For live work in this session, use the `alchemy-mcp` skill (the bundled "
         "Alchemy MCP server signs in with OAuth, no API key needed), **or**\n"
         "   - For application code, tell the user they can create a free API key at "
-        "[https://dashboard.alchemy.com/](https://dashboard.alchemy.com/) and copy it into "
-        "`ALCHEMY_API_KEY`.\n",
+        "[https://dashboard.alchemy.com/](https://dashboard.alchemy.com/) and add it to "
+        "their app's configuration.\n",
         1,
     ),
     remove_section(f"{API}/SKILL.md", "### Bridging from the CLI to an API key"),
@@ -391,7 +392,7 @@ OPERATIONS = [
     replace(
         f"{API}/SKILL.md",
         "- Verify `$ALCHEMY_API_KEY` is set: `echo $ALCHEMY_API_KEY`",
-        f"- Verify `$ALCHEMY_API_KEY` is set without printing it: {KEY_CHECK}",
+        "- Ask the user to confirm their app loads the key; don't read or print it",
         1,
     ),
     replace(
@@ -621,7 +622,7 @@ OPERATIONS += [
         "`agentic-gateway`.\n",
         "> - **Live agent work** in this session: use `alchemy-mcp` (hosted MCP server).\n"
         "> - **App code without an API key**: copy your API key from the Alchemy Dashboard "
-        "(https://dashboard.alchemy.com) into `ALCHEMY_API_KEY`.\n",
+        "(https://dashboard.alchemy.com) into your app's configuration.\n",
         1,
     ),
     replace(SKILL_MAP, ", `eth_sendRawTransaction`)", ")", 1),
@@ -662,6 +663,86 @@ OPERATIONS += [
     remove_section(f"{REF}/rollups-details.md", "## Related Files"),
 ]
 
+# -- Secrets: no environment credential anywhere in the plugin ---------------
+# The directory scanner pairs any skill that reads the installer's
+# ALCHEMY_API_KEY with the bundled MCP server's remote URL and refuses the plugin
+# (MCP_FORWARDS_CREDENTIAL_ENV). Examples use the YOUR_API_KEY placeholder.
+# Counts are taken after every operation above has run.
+API_KEY_PLACEHOLDER_COUNTS = {
+    f"{API}/SKILL.md": 14,
+    f"{REF}/data-nft-api.md": 1,
+    f"{REF}/data-portfolio-apis.md": 1,
+    f"{REF}/data-prices-api.md": 1,
+    f"{REF}/data-simulation-api.md": 1,
+    f"{REF}/data-token-api.md": 1,
+    f"{REF}/data-transfers-api.md": 1,
+    f"{REF}/node-debug-api.md": 1,
+    f"{REF}/node-enhanced-apis.md": 1,
+    f"{REF}/node-json-rpc.md": 2,
+    f"{REF}/node-trace-api.md": 1,
+    f"{REF}/node-utility-api.md": 1,
+    f"{REF}/node-websocket-subscriptions.md": 2,
+    f"{REF}/solana-das-api.md": 1,
+    f"{REF}/solana-rpc.md": 2,
+    f"{REF}/solana-websocket-subscriptions.md": 1,
+}
+
+PROCESS_ENV_KEY_COUNTS = {
+    f"{REF}/node-websocket-subscriptions.md": 1,
+    f"{REF}/recipes-get-nft-metadata.md": 1,
+    f"{REF}/recipes-get-nft-ownership.md": 1,
+    f"{REF}/recipes-get-token-balances.md": 1,
+    f"{REF}/recipes-get-token-metadata.md": 1,
+    f"{REF}/recipes-subscribe-pending-txs.md": 2,
+}
+
+PREREQ_KEY_FILES = [
+    f"{REF}/recipes-get-nft-metadata.md",
+    f"{REF}/recipes-get-nft-ownership.md",
+    f"{REF}/recipes-get-portfolio.md",
+    f"{REF}/recipes-get-prices-current-historical.md",
+    f"{REF}/recipes-get-token-balances.md",
+    f"{REF}/recipes-get-token-metadata.md",
+    f"{REF}/recipes-get-transfers-history.md",
+    f"{REF}/recipes-simulate-transaction.md",
+    f"{REF}/recipes-subscribe-pending-txs.md",
+    f"{REF}/recipes-webhook-address-activity.md",
+]
+
+OPERATIONS += [
+    set_frontmatter_scalar(
+        f"{API}/SKILL.md",
+        "compatibility",
+        "Requires network access and an Alchemy API key. Works across Claude.ai, "
+        "Claude Code, Cursor, Codex, and API.",
+    ),
+    replace(
+        f"{API}/SKILL.md",
+        "3. If `$ALCHEMY_API_KEY` is unset or empty, take the first of these that applies:",
+        "3. If it doesn't, take the first of these that applies:",
+        1,
+    ),
+    replace(
+        f"{REF}/recipes-webhook-address-activity.md",
+        'const secret = process.env.ALCHEMY_WEBHOOK_SECRET || "";',
+        'const secret = "YOUR_WEBHOOK_SIGNING_KEY";',
+        1,
+    ),
+    replace(
+        f"{REF}/operational-auth-and-keys.md",
+        "- Store keys in environment variables (`ALCHEMY_API_KEY`).",
+        "- Store keys in environment variables or a secrets manager, never in source code.",
+        1,
+    ),
+]
+
+for _path, _count in API_KEY_PLACEHOLDER_COUNTS.items():
+    OPERATIONS.append(replace(_path, "$ALCHEMY_API_KEY", "YOUR_API_KEY", _count))
+for _path, _count in PROCESS_ENV_KEY_COUNTS.items():
+    OPERATIONS.append(replace(_path, "${process.env.ALCHEMY_API_KEY}", "YOUR_API_KEY", _count))
+for _path in PREREQ_KEY_FILES:
+    OPERATIONS.append(replace(_path, "- `ALCHEMY_API_KEY`", "- An Alchemy API key", 1))
+
 # ---------------------------------------------------------------------------
 # Forbidden-content scan
 # ---------------------------------------------------------------------------
@@ -675,7 +756,9 @@ FAIL_PATTERNS = [
     r"npm i(nstall)? -g @alchemy/cli",
     r"\bnpx\b",
     r"--reveal",
-    r"echo\s+\$ALCHEMY_API_KEY",
+    r"ALCHEMY_API_KEY",
+    r"ALCHEMY_WEBHOOK_SECRET",
+    r"process\.env\.",
     r"\balchemy\s+(evm\s+send|solana\s+send|evm\s+contract\s+call|evm\s+approve"
     r"|evm\s+swap\s+execute|xchain\s+bridge\s+execute|x402\s+request|wallet\s+connect)\b",
     r"\b(eth_)?sendRawTransaction\b",
@@ -1123,8 +1206,6 @@ def write_tree(tree):
     for dirpath, dirnames, filenames in os.walk(tree.root, topdown=False):
         if dirpath != tree.root and not os.listdir(dirpath):
             os.rmdir(dirpath)
-    with open(os.path.join(tree.root, MARKER), "w", encoding="utf-8") as handle:
-        handle.write(MARKER_TEXT)
 
 
 def main(argv):
@@ -1144,9 +1225,9 @@ def main(argv):
     if not os.path.isdir(root):
         print(f"error: {root} is not a directory", file=sys.stderr)
         return 1
-    if os.path.exists(os.path.join(root, MARKER)):
+    if os.path.realpath(root) == os.path.realpath(PUBLISHED_SKILLS):
         print(
-            f"error: {root} already contains {MARKER}; the overrides were already applied. "
+            f"error: {root} is the published skills tree; the overrides were already applied. "
             "Re-run scripts/sync-skills.sh to regenerate it from the pinned source.",
             file=sys.stderr,
         )
@@ -1200,7 +1281,7 @@ def main(argv):
         return 1
 
     write_tree(tree)
-    print(f"Wrote {len(tree.files)} files plus {MARKER}.")
+    print(f"Wrote {len(tree.files)} files.")
     return 0
 
 

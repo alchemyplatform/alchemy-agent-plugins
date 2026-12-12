@@ -18,7 +18,7 @@ Resolve token metadata (name, symbol, decimals, logo) for a contract.
 ## Inputs
 - `contractAddress`
 - `network`
-- `ALCHEMY_API_KEY`
+- An Alchemy API key
 
 ## Steps
 1. Call `alchemy_getTokenMetadata`.
@@ -33,7 +33,7 @@ curl -s https://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY \
 
 ## Example (TypeScript)
 ```ts
-const url = `https://eth-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`;
+const url = `https://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY`;
 const body = {
   jsonrpc: "2.0",
   id: 1,

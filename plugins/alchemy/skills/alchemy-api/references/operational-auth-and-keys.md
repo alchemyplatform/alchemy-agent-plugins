@@ -16,7 +16,7 @@ updated: 2026-02-05
 Alchemy uses API keys for most products. Keep keys server-side and scope them to environments.
 
 ## Key Practices
-- Store keys in environment variables (`ALCHEMY_API_KEY`).
+- Store keys in environment variables or a secrets manager, never in source code.
 - Use separate keys for dev/staging/prod.
 - Rotate keys if compromised.
 

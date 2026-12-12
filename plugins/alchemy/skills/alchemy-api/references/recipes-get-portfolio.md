@@ -20,7 +20,7 @@ Build a full wallet portfolio by combining token balances, NFT ownership, and op
 ## Inputs
 - `address`
 - `network`
-- `ALCHEMY_API_KEY`
+- An Alchemy API key
 
 ## Steps
 1. Fetch token balances via Portfolio API or Token API.

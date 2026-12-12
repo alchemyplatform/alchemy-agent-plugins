@@ -15,7 +15,7 @@ updated: 2026-02-23
 
 Simulate transactions before submitting them on-chain. Preview asset changes and execution traces. JSON-RPC POST requests.
 
-**Base URL**: `https://<network>.g.alchemy.com/v2/$ALCHEMY_API_KEY`
+**Base URL**: `https://<network>.g.alchemy.com/v2/YOUR_API_KEY`
 
 **Supported chains**: Ethereum, Base, Polygon, Arbitrum, Optimism (and testnets).
 

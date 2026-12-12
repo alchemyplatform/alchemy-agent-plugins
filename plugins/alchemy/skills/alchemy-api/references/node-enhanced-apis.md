@@ -17,7 +17,7 @@ updated: 2026-02-23
 
 Alchemy-specific JSON-RPC methods (`alchemy_*` prefix) that provide indexed, higher-level data. These are documented in detail in their dedicated reference files.
 
-**Base URL**: `https://<network>.g.alchemy.com/v2/$ALCHEMY_API_KEY`
+**Base URL**: `https://<network>.g.alchemy.com/v2/YOUR_API_KEY`
 
 ---
 

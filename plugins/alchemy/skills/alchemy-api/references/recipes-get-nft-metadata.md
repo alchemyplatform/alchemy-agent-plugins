@@ -19,7 +19,7 @@ Fetch metadata for a specific NFT token.
 - `contractAddress`
 - `tokenId`
 - `network`
-- `ALCHEMY_API_KEY`
+- An Alchemy API key
 
 ## Steps
 1. Call `getNFTMetadata`.
@@ -33,7 +33,7 @@ curl -s "https://eth-mainnet.g.alchemy.com/nft/v3/YOUR_API_KEY/getNFTMetadata?co
 ## Example (TypeScript)
 ```ts
 const url = new URL(
-  `https://eth-mainnet.g.alchemy.com/nft/v3/${process.env.ALCHEMY_API_KEY}/getNFTMetadata`
+  `https://eth-mainnet.g.alchemy.com/nft/v3/YOUR_API_KEY/getNFTMetadata`
 );
 url.searchParams.set("contractAddress", "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d");
 url.searchParams.set("tokenId", "1");
