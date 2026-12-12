@@ -13,7 +13,7 @@ updated: 2026-08-24
 
 Normalized access to Solana NFTs, compressed assets, and token metadata. JSON-RPC POST requests.
 
-**Base URL**: `https://solana-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY`
+**Base URL**: `https://solana-mainnet.g.alchemy.com/v2/YOUR_API_KEY`
 
 ---
 

@@ -18,7 +18,7 @@ Fetch current prices and historical price series for tokens.
 ## Inputs
 - `symbols` (e.g., `ETH`, `BTC`)
 - `startTime`, `endTime`
-- `ALCHEMY_API_KEY`
+- An Alchemy API key
 
 ## Steps
 1. Query current prices by symbol.

@@ -14,9 +14,9 @@ updated: 2026-08-24
 
 Standard Solana JSON-RPC methods via Alchemy's node infrastructure. All requests are `POST` with JSON-RPC 2.0 bodies.
 
-**Base URL**: `https://solana-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY`
+**Base URL**: `https://solana-mainnet.g.alchemy.com/v2/YOUR_API_KEY`
 
-**Testnet**: `https://solana-devnet.g.alchemy.com/v2/$ALCHEMY_API_KEY`
+**Testnet**: `https://solana-devnet.g.alchemy.com/v2/YOUR_API_KEY`
 
 ---
 

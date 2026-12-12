@@ -18,7 +18,7 @@ Fetch all ERC-20 token balances for a wallet.
 ## Inputs
 - `address`
 - `network`
-- `ALCHEMY_API_KEY`
+- An Alchemy API key
 
 ## Steps
 1. Call `alchemy_getTokenBalances` for the wallet.
@@ -34,7 +34,7 @@ curl -s https://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY \
 
 ## Example (TypeScript)
 ```ts
-const url = `https://eth-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`;
+const url = `https://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY`;
 const body = {
   jsonrpc: "2.0",
   id: 1,

@@ -4,7 +4,7 @@ Complete index of all reference files organized by product area. Use the Endpoin
 
 > **Wrong skill?** This index belongs to `alchemy-api`, the app-code-with-API-key path. For other paths:
 > - **Live agent work** in this session: use `alchemy-mcp` (hosted MCP server).
-> - **App code without an API key**: copy your API key from the Alchemy Dashboard (https://dashboard.alchemy.com) into `ALCHEMY_API_KEY`.
+> - **App code without an API key**: copy your API key from the Alchemy Dashboard (https://dashboard.alchemy.com) into your app's configuration.
 
 ## Node
 | File | Name | Short Description |

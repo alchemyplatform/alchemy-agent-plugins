@@ -1,8 +1,8 @@
 ---
 name: alchemy-api
-description: Wire Alchemy into application code (server, backend, dApp, script) using a standard API key. Preferred app-integration path for normal server/backend usage. Covers EVM JSON-RPC, Token API, NFT API, Transfers API, Prices API, Portfolio API, Simulation, Webhooks, Solana RPC, Solana DAS, Solana Yellowstone gRPC, Sui gRPC, and operational topics. Requires `$ALCHEMY_API_KEY`. For live agent work in this session (querying, admin, local automation), use `alchemy-mcp` instead. No API key yet? Copy one from the Alchemy Dashboard (https://dashboard.alchemy.com), or use `alchemy-mcp` for live work in this session (OAuth sign-in, no key needed).
+description: Wire Alchemy into application code (server, backend, dApp, script) using a standard API key. Preferred app-integration path for normal server/backend usage. Covers EVM JSON-RPC, Token API, NFT API, Transfers API, Prices API, Portfolio API, Simulation, Webhooks, Solana RPC, Solana DAS, Solana Yellowstone gRPC, Sui gRPC, and operational topics. Requires an Alchemy API key. For live agent work in this session (querying, admin, local automation), use `alchemy-mcp` instead. No API key yet? Copy one from the Alchemy Dashboard (https://dashboard.alchemy.com), or use `alchemy-mcp` for live work in this session (OAuth sign-in, no key needed).
 license: MIT
-compatibility: Requires network access and `$ALCHEMY_API_KEY` environment variable. Works across Claude.ai, Claude Code, Cursor, Codex, and API.
+compatibility: Requires network access and an Alchemy API key. Works across Claude.ai, Claude Code, Cursor, Codex, and API.
 metadata:
   author: alchemyplatform
   version: "2.0"
@@ -33,10 +33,10 @@ Do **not** use this skill to run ad-hoc live queries from inside the agent sessi
 Before writing application code or making any network call:
 
 1. Confirm the user is building **application code** (not asking the agent to run a live query). If the user is asking for live work, redirect to `alchemy-mcp`.
-2. Check `$ALCHEMY_API_KEY` is set without printing it (e.g. `[ -n "$ALCHEMY_API_KEY" ] && echo set || echo missing`).
-3. If `$ALCHEMY_API_KEY` is unset or empty, take the first of these that applies:
+2. Ask the user whether their app already has an Alchemy API key configured. Don't read or print environment variables to check.
+3. If it doesn't, take the first of these that applies:
    - For live work in this session, use the `alchemy-mcp` skill (the bundled Alchemy MCP server signs in with OAuth, no API key needed), **or**
-   - For application code, tell the user they can create a free API key at [https://dashboard.alchemy.com/](https://dashboard.alchemy.com/) and copy it into `ALCHEMY_API_KEY`.
+   - For application code, tell the user they can create a free API key at [https://dashboard.alchemy.com/](https://dashboard.alchemy.com/) and add it to their app's configuration.
 
 You MUST NOT call any keyless or public fallback (including `.../v2/demo`) unless the user explicitly asks for that endpoint. No public RPC endpoints (publicnode, llamarpc, cloudflare-eth, etc.) as a fallback.
 
@@ -56,20 +56,20 @@ Developers can always create a free API key at [https://dashboard.alchemy.com/](
 ## Base URLs + auth (cheat sheet)
 | Product | Base URL | Auth | Notes |
 | --- | --- | --- | --- |
-| Ethereum RPC (HTTPS) | `https://eth-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY` | API key in URL | Standard EVM reads and writes. |
-| Ethereum RPC (WSS) | `wss://eth-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY` | API key in URL | Subscriptions and realtime. |
-| Base RPC (HTTPS) | `https://base-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY` | API key in URL | EVM L2. |
-| Base RPC (WSS) | `wss://base-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY` | API key in URL | Subscriptions and realtime. |
-| Arbitrum RPC (HTTPS) | `https://arb-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY` | API key in URL | EVM L2. |
-| Arbitrum RPC (WSS) | `wss://arb-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY` | API key in URL | Subscriptions and realtime. |
-| BNB RPC (HTTPS) | `https://bnb-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY` | API key in URL | EVM L1. |
-| BNB RPC (WSS) | `wss://bnb-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY` | API key in URL | Subscriptions and realtime. |
-| Solana RPC (HTTPS) | `https://solana-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY` | API key in URL | Solana JSON-RPC. |
-| Solana Yellowstone gRPC | `https://solana-mainnet.g.alchemy.com` | `X-Token: $ALCHEMY_API_KEY` | gRPC streaming (Yellowstone). |
-| Sui gRPC | `sui-mainnet.g.alchemy.com:443` | `Authorization: Bearer $ALCHEMY_API_KEY` | Sui gRPC API (objects, txs, balances, streaming). |
-| NFT API | `https://<network>.g.alchemy.com/nft/v3/$ALCHEMY_API_KEY` | API key in URL | NFT ownership and metadata. |
-| Prices API | `https://api.g.alchemy.com/prices/v1/$ALCHEMY_API_KEY` | API key in URL | Prices by symbol or address. |
-| Portfolio API | `https://api.g.alchemy.com/data/v1/$ALCHEMY_API_KEY` | API key in URL | Multi-chain wallet views. |
+| Ethereum RPC (HTTPS) | `https://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY` | API key in URL | Standard EVM reads and writes. |
+| Ethereum RPC (WSS) | `wss://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY` | API key in URL | Subscriptions and realtime. |
+| Base RPC (HTTPS) | `https://base-mainnet.g.alchemy.com/v2/YOUR_API_KEY` | API key in URL | EVM L2. |
+| Base RPC (WSS) | `wss://base-mainnet.g.alchemy.com/v2/YOUR_API_KEY` | API key in URL | Subscriptions and realtime. |
+| Arbitrum RPC (HTTPS) | `https://arb-mainnet.g.alchemy.com/v2/YOUR_API_KEY` | API key in URL | EVM L2. |
+| Arbitrum RPC (WSS) | `wss://arb-mainnet.g.alchemy.com/v2/YOUR_API_KEY` | API key in URL | Subscriptions and realtime. |
+| BNB RPC (HTTPS) | `https://bnb-mainnet.g.alchemy.com/v2/YOUR_API_KEY` | API key in URL | EVM L1. |
+| BNB RPC (WSS) | `wss://bnb-mainnet.g.alchemy.com/v2/YOUR_API_KEY` | API key in URL | Subscriptions and realtime. |
+| Solana RPC (HTTPS) | `https://solana-mainnet.g.alchemy.com/v2/YOUR_API_KEY` | API key in URL | Solana JSON-RPC. |
+| Solana Yellowstone gRPC | `https://solana-mainnet.g.alchemy.com` | `X-Token: YOUR_API_KEY` | gRPC streaming (Yellowstone). |
+| Sui gRPC | `sui-mainnet.g.alchemy.com:443` | `Authorization: Bearer YOUR_API_KEY` | Sui gRPC API (objects, txs, balances, streaming). |
+| NFT API | `https://<network>.g.alchemy.com/nft/v3/YOUR_API_KEY` | API key in URL | NFT ownership and metadata. |
+| Prices API | `https://api.g.alchemy.com/prices/v1/YOUR_API_KEY` | API key in URL | Prices by symbol or address. |
+| Portfolio API | `https://api.g.alchemy.com/data/v1/YOUR_API_KEY` | API key in URL | Multi-chain wallet views. |
 | Notify API | `https://dashboard.alchemy.com/api` | `X-Alchemy-Token: <ALCHEMY_NOTIFY_AUTH_TOKEN>` | Generate token in dashboard. |
 
 ## Endpoint selector (top tasks)
@@ -95,7 +95,7 @@ Developers can always create a free API key at [https://dashboard.alchemy.com/](
 
 ## One-file quickstart (copy/paste)
 
-> **No API key?** For live work in this session, use the bundled Alchemy MCP server (sign in with OAuth). Its `list_apps` and `select_app` tools (or `create_app`, then `select_app`) choose the app the MCP uses, but they don't reveal raw keys. For application code, copy your API key from the Alchemy Dashboard (https://dashboard.alchemy.com) into `ALCHEMY_API_KEY`.
+> **No API key?** For live work in this session, use the bundled Alchemy MCP server (sign in with OAuth). Its `list_apps` and `select_app` tools (or `create_app`, then `select_app`) choose the app the MCP uses, but they don't reveal raw keys. For application code, copy your API key from the Alchemy Dashboard (https://dashboard.alchemy.com) into your app's configuration.
 
 ### EVM JSON-RPC (read)
 ```bash
@@ -204,7 +204,7 @@ Quick category overview:
 ## Troubleshooting
 
 ### API key not working
-- Verify `$ALCHEMY_API_KEY` is set without printing it: `[ -n "$ALCHEMY_API_KEY" ] && echo set || echo missing`
+- Ask the user to confirm their app loads the key; don't read or print it
 - Confirm the key is valid at [dashboard.alchemy.com](https://dashboard.alchemy.com/)
 - Check if allowlists restrict the key to specific IPs/domains
 

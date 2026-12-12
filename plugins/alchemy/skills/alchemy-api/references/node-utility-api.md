@@ -16,7 +16,7 @@ updated: 2026-02-23
 
 Alchemy-specific convenience methods that reduce round trips. JSON-RPC POST requests.
 
-**Base URL**: `https://<network>.g.alchemy.com/v2/$ALCHEMY_API_KEY`
+**Base URL**: `https://<network>.g.alchemy.com/v2/YOUR_API_KEY`
 
 ---
 

@@ -21,7 +21,7 @@ Receive push notifications when a wallet address is involved in on-chain activit
 - `addresses` to watch
 - Webhook endpoint URL
 - `ALCHEMY_NOTIFY_AUTH_TOKEN=<GENERATE_IN_DASHBOARD>`
-- `ALCHEMY_API_KEY` (for chain RPC/data lookups)
+- An Alchemy API key (for chain RPC/data lookups)
 
 ## Steps
 1. Create an Address Activity webhook in Alchemy dashboard (or via Notify API using your auth token).
@@ -34,7 +34,7 @@ Receive push notifications when a wallet address is involved in on-chain activit
 export async function handler(req: Request) {
   const rawBody = await req.text();
   const signature = req.headers.get("x-alchemy-signature") || "";
-  const secret = process.env.ALCHEMY_WEBHOOK_SECRET || "";
+  const secret = "YOUR_WEBHOOK_SIGNING_KEY";
 
   // Verify signature (see webhooks-verify-signatures.md)
   // ...
