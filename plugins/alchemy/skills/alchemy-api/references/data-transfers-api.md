@@ -15,7 +15,7 @@ updated: 2026-02-23
 
 Query historical transfers across ERC-20, ERC-721, ERC-1155, and native transfers without scanning the chain. JSON-RPC POST request.
 
-**Base URL**: `https://<network>.g.alchemy.com/v2/$ALCHEMY_API_KEY`
+**Base URL**: `https://<network>.g.alchemy.com/v2/YOUR_API_KEY`
 
 **Supported chains**: Ethereum, Base, Polygon, Arbitrum, Optimism (and testnets). `internal` category only available on Ethereum Mainnet and Polygon Mainnet.
 

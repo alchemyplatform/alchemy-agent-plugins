@@ -18,7 +18,7 @@ Fetch NFTs owned by a wallet address.
 ## Inputs
 - `owner`
 - `network`
-- `ALCHEMY_API_KEY`
+- An Alchemy API key
 
 ## Steps
 1. Call `getNFTsForOwner` via NFT API.
@@ -32,7 +32,7 @@ curl -s "https://eth-mainnet.g.alchemy.com/nft/v3/YOUR_API_KEY/getNFTsForOwner?o
 ## Example (TypeScript)
 ```ts
 const url = new URL(
-  `https://eth-mainnet.g.alchemy.com/nft/v3/${process.env.ALCHEMY_API_KEY}/getNFTsForOwner`
+  `https://eth-mainnet.g.alchemy.com/nft/v3/YOUR_API_KEY/getNFTsForOwner`
 );
 url.searchParams.set("owner", "0x00000000219ab540356cbb839cbe05303d7705fa");
 

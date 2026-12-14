@@ -18,8 +18,8 @@ updated: 2026-06-24
 
 Standard Ethereum JSON-RPC methods via Alchemy's node infrastructure. All requests are `POST` with JSON-RPC 2.0 bodies.
 
-**Base URL (HTTPS)**: `https://<network>.g.alchemy.com/v2/$ALCHEMY_API_KEY`
-**Base URL (WSS)**: `wss://<network>.g.alchemy.com/v2/$ALCHEMY_API_KEY`
+**Base URL (HTTPS)**: `https://<network>.g.alchemy.com/v2/YOUR_API_KEY`
+**Base URL (WSS)**: `wss://<network>.g.alchemy.com/v2/YOUR_API_KEY`
 
 **Networks**: `eth-mainnet`, `eth-sepolia`, `polygon-mainnet`, `polygon-amoy`, `arb-mainnet`, `arb-sepolia`, `opt-mainnet`, `opt-sepolia`, `base-mainnet`, `base-sepolia`, `bnb-mainnet`.
 

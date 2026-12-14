@@ -14,7 +14,7 @@ updated: 2026-02-23
 
 Query current and historical token prices. REST endpoints (GET and POST).
 
-**Base URL**: `https://api.g.alchemy.com/prices/v1/$ALCHEMY_API_KEY`
+**Base URL**: `https://api.g.alchemy.com/prices/v1/YOUR_API_KEY`
 
 ---
 

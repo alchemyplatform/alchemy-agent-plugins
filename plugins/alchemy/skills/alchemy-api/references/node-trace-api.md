@@ -16,7 +16,7 @@ updated: 2026-06-17
 
 Trace APIs expose internal call data and state changes for transactions and blocks. JSON-RPC POST requests.
 
-**Base URL**: `https://<network>.g.alchemy.com/v2/$ALCHEMY_API_KEY`
+**Base URL**: `https://<network>.g.alchemy.com/v2/YOUR_API_KEY`
 
 **Supported chains**: Ethereum Mainnet (full support). Partial support on other networks — verify per chain. Arbitrum exposes the same surface under the `arbtrace_*` namespace (see "Arbitrum Trace API" below).
 

@@ -130,7 +130,6 @@ fi
 echo "Applying Claude Code overrides ..."
 python3 "$ROOT/scripts/claude_overrides.py" "$STAGING"
 
-printf '%s\n' "$SHA" > "$STAGING/.source-commit"
 if [ "$UPDATE" -eq 1 ]; then
   # The new lock is written next to the real one so publishing it is a rename.
   LOCK_NEW="$(mktemp "$LOCK.XXXXXX")"
@@ -142,7 +141,7 @@ if [ "$UPDATE" -eq 1 ]; then
   fi
 fi
 
-# Publish the validated tree (.source-commit is inside it) and, with --update,
+# Publish the validated tree and, with --update,
 # the new lock. This is not atomic: there is a brief window between the two
 # renames where $DEST does not exist. If anything fails from here until the
 # commit point below, the cleanup trap restores the previous skills directory

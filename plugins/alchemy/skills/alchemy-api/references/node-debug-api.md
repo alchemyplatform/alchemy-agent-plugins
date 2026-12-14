@@ -16,7 +16,7 @@ updated: 2026-06-24
 
 Debug methods provide execution-level traces for transactions and calls. JSON-RPC POST requests.
 
-**Base URL**: `https://<network>.g.alchemy.com/v2/$ALCHEMY_API_KEY`
+**Base URL**: `https://<network>.g.alchemy.com/v2/YOUR_API_KEY`
 
 **Supported chains**: Ethereum Mainnet, Sepolia, and select L2s (verify per network).
 

@@ -98,8 +98,8 @@ To ship a change to the plugin, open a PR there that bumps the `sha`.
 gemini-extension.json              # Gemini CLI extension (MCP only)
 plugins/alchemy/                    # Claude Code plugin
   .claude-plugin/plugin.json        # plugin manifest
+  .claude-plugin/icon.png           # plugin icon
   .mcp.json                         # remote MCP server (mcp.alchemy.com)
-  assets/alchemy.png                # plugin icon
   commands/                         # slash commands
   skills/                           # vendored, Claude-specific Alchemy skills (generated)
 plugins/alchemy-cursor/             # Cursor plugin (MCP only)
@@ -138,7 +138,8 @@ count no longer matches, the script exits 1 naming the file and anchor, and you
 update the override. After the operations it also:
 
 - scans every vendored file and `plugins/alchemy/commands/` for forbidden content
-  (payments, signing and broadcast methods, secret printing, the CLI skill) and
+  (payments, signing and broadcast methods, environment credentials such as
+  `ALCHEMY_API_KEY`, the CLI skill) and
   fails on any hit that is not covered by an exact `(file, snippet, count)` allow
   entry;
 - checks that every Markdown link, backtick `.md` path, and YAML `related:` entry
@@ -154,11 +155,11 @@ directory is renamed to a sibling backup, the staging directory is renamed into
 place, and, with `--update`, the new lock is published by renaming a temp file.
 Only then is the backup deleted. If anything fails before that point, both the
 previous skills directory and the previous lock content are restored. This is not
-an atomic swap. The pinned SHA is also written to
-`plugins/alchemy/skills/.source-commit`.
+an atomic swap. The pinned SHA lives only in `scripts/skills-source.lock`: the
+Claude directory refuses extensionless files, so the published skills tree
+carries no marker or SHA file.
 The same pinned SHA always produces byte-identical output, and running
-`claude_overrides.py` on a tree that already contains `.claude-overrides-applied`
-is refused.
+`claude_overrides.py` on the published `plugins/alchemy/skills` tree is refused.
 
 ## Support & legal
 

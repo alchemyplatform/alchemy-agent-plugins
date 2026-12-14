@@ -17,7 +17,7 @@ updated: 2026-08-24
 
 Real-time blockchain events via WebSocket on EVM chains. No polling required. For Solana PubSub, see `solana-websocket-subscriptions.md`. For UTXO chains (Bitcoin / BCH / LTC / DOGE), see the per-chain "UTXO WebSockets" pages linked below.
 
-**Base URL**: `wss://<network>.g.alchemy.com/v2/$ALCHEMY_API_KEY`
+**Base URL**: `wss://<network>.g.alchemy.com/v2/YOUR_API_KEY`
 
 ## Billing & Scope Guidance
 Alchemy bills WebSocket subscriptions on the bandwidth they deliver, so broad streams can scale compute unit usage quickly. Keep subscriptions narrow by default:
@@ -180,7 +180,7 @@ Cancels a subscription.
 import WebSocket from "ws";
 
 const ws = new WebSocket(
-  `wss://eth-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`
+  `wss://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY`
 );
 
 ws.on("open", () => {
@@ -208,7 +208,7 @@ ws.on("message", (data) => {
 
 ## Non-EVM chains
 
-Same WebSocket scheme (`wss://<network>.g.alchemy.com/v2/$ALCHEMY_API_KEY`), different message protocols:
+Same WebSocket scheme (`wss://<network>.g.alchemy.com/v2/YOUR_API_KEY`), different message protocols:
 
 - **Solana subscriptions** (`accountSubscribe`, `programSubscribe`, `logsSubscribe`, `signatureSubscribe`, `slotSubscribe`, `rootSubscribe`) — Solana-specific RPC, different envelope from `eth_subscribe`. See [Solana Subscription API](https://www.alchemy.com/docs/reference/subscription-api).
 - **UTXO chains (Bitcoin / BCH / LTC / DOGE)** — Trezor Blockbook protocol passed through unchanged. JSON envelope is `{ "id", "method", "params" }`. Push subscriptions: `subscribeNewBlock`, `subscribeNewTransaction`, `subscribeAddresses`, `subscribeFiatRates`. Only one active subscription per event type per connection. See the per-chain "UTXO WebSockets" reference page under each Bitcoin-ecosystem chain in the docs.

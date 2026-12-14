@@ -18,7 +18,7 @@ Simulate a transaction to preview asset changes and detect failures before sendi
 ## Inputs
 - Transaction object (`from`, `to`, `data`, `value`)
 - `network`
-- `ALCHEMY_API_KEY`
+- An Alchemy API key
 
 ## Steps
 1. Build the transaction object.

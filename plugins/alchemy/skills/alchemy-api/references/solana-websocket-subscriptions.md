@@ -17,7 +17,7 @@ updated: 2026-05-06
 
 Solana exposes a PubSub WebSocket API alongside its standard HTTP JSON-RPC. Each subscription opens a long-lived stream that pushes notifications when on-chain state changes.
 
-**Base URL**: `wss://solana-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY` (or `solana-devnet`)
+**Base URL**: `wss://solana-mainnet.g.alchemy.com/v2/YOUR_API_KEY` (or `solana-devnet`)
 
 Solana uses native `*Subscribe` / `*Unsubscribe` methods. There is **no** `eth_subscribe` on Solana. Each `*Subscribe` call returns a numeric `subscription` id; pass it to the matching `*Unsubscribe` to cancel the stream.
 

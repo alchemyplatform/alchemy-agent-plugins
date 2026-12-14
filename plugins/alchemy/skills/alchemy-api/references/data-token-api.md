@@ -15,7 +15,7 @@ updated: 2026-02-23
 
 Fetch token balances, metadata, and allowances without manual contract calls. All methods are JSON-RPC POST requests.
 
-**Base URL**: `https://<network>.g.alchemy.com/v2/$ALCHEMY_API_KEY`
+**Base URL**: `https://<network>.g.alchemy.com/v2/YOUR_API_KEY`
 
 ---
 

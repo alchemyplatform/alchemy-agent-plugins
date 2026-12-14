@@ -17,7 +17,7 @@ Stream pending transactions in real time and optionally enrich them with transac
 
 ## Inputs
 - `network`
-- `ALCHEMY_API_KEY`
+- An Alchemy API key
 
 ## Steps
 1. Connect to WebSocket endpoint.
@@ -31,7 +31,7 @@ Stream pending transactions in real time and optionally enrich them with transac
 import WebSocket from "ws";
 
 const ws = new WebSocket(
-  `wss://eth-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`
+  `wss://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY`
 );
 
 ws.on("open", () => {
@@ -52,7 +52,7 @@ ws.on("message", async (data) => {
 
   // Optional: fetch tx details
   const res = await fetch(
-    `https://eth-mainnet.g.alchemy.com/v2/${process.env.ALCHEMY_API_KEY}`,
+    `https://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },

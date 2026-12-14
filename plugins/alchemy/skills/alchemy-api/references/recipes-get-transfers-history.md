@@ -18,7 +18,7 @@ Fetch historical transfers for a wallet or contract.
 ## Inputs
 - `address`
 - `network`
-- `ALCHEMY_API_KEY`
+- An Alchemy API key
 
 ## Steps
 1. Call `alchemy_getAssetTransfers` with `fromAddress` or `toAddress`.

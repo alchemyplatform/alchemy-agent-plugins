@@ -17,7 +17,7 @@ updated: 2026-02-23
 
 Consolidated wallet views (tokens, NFTs, transaction history) across multiple networks in single requests. All endpoints are `POST` with JSON bodies.
 
-**Base URL**: `https://api.g.alchemy.com/data/v1/$ALCHEMY_API_KEY`
+**Base URL**: `https://api.g.alchemy.com/data/v1/YOUR_API_KEY`
 
 **Supported chains** (in `networks` array): `eth-mainnet`, `base-mainnet`, `polygon-mainnet`, `arb-mainnet`, `opt-mainnet`, `sol-mainnet`, and more.
 

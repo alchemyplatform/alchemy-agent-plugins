@@ -15,7 +15,7 @@ updated: 2026-08-26
 
 Query NFT ownership, metadata, collections, and contract-level info. REST endpoints (GET).
 
-**Base URL**: `https://<network>.g.alchemy.com/nft/v3/$ALCHEMY_API_KEY`
+**Base URL**: `https://<network>.g.alchemy.com/nft/v3/YOUR_API_KEY`
 
 **Supported chains**: Ethereum, Base, Polygon, Arbitrum, Optimism, BNB, and testnets.
 
