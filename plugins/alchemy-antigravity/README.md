@@ -13,6 +13,8 @@ Connects Antigravity to Alchemy's hosted MCP server (https://mcp.alchemy.com/mcp
 
 It does not hold wallet keys and has no tool that signs, sends or broadcasts transactions. It cannot move funds.
 
+The plugin bundles an always-on rule (`rules/AGENTS.md`). Before the agent creates, changes or deletes an app, allowlist, webhook or Gas Manager policy, the rule makes it show you the action, its parameters and the plan impact, and wait for your confirmation.
+
 ## Setup
 
 1. Install the plugin: `agy plugin install https://github.com/alchemyplatform/alchemy-agent-plugins/tree/main/plugins/alchemy-antigravity`, or install it from the Antigravity Marketplace once it is listed.

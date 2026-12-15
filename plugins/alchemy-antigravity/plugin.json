@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "alchemy",
   "displayName": "Alchemy",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Query blockchain data across 100+ chains with Alchemy's hosted MCP server: token balances and prices, NFTs, transfer history, transaction simulation, EVM traces, and Solana assets. Sign in with your Alchemy account to manage your apps, webhooks and usage. No tool signs or sends transactions.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
